@@ -132,6 +132,10 @@ The snapshot result is cached against its commit identifier. If a repository's d
 
 The directory starts with two inventories. One lists the account's public repositories. The other lists open, public GitHub Projects and the repositories linked to each one. A category receives only the repositories that also appear in the public inventory. The profile's own repository stays outside the directory.
 
+![Seven public project categories with repository tiles arranged in rows](docs/images/categories-archive.png)
+
+*Historical example of the generated directory. The [live profile](https://github.com/osirisnasbre) reflects subsequent changes to the project boards.*
+
 A single public presentation can be useful in more than one context. The iPad entry appears under **Themes** for someone exploring the visual design and under **iOS Jailbreaking** for someone interested in the system modifications. Both links lead to the same presentation. The visual label can change with the category without creating a second copy of the project.
 
 When a public repository has no matching category, it appears under **Other**. When an open public project has no linked repository, the directory can still show a link to its board. A category with more entries than fit across the available width continues on another row.
