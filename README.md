@@ -31,6 +31,12 @@ I built two publishing paths around that difference. A scheduled Python job turn
 
 ## How the profile comes together
 
+| Technology | Role |
+| --- | --- |
+| Python and the GitHub GraphQL API | Collect repository data, aggregate activity and render the SVG charts. |
+| systemd | Run the statistics job every six hours and supervise the Spotify service independently. |
+| Spotify Web API and Pillow | Read playback state, fit text and artwork to the label and render the animated GIF. |
+
 ```mermaid
 flowchart TD
     A[Six-hour timer] --> B[GitHub queries]
@@ -83,6 +89,8 @@ A separate count identifies the busiest date and its number of commits. This dis
 ## Reading the language chart
 
 The language chart uses the number of bytes GitHub attributes to each language across the selected repositories. The calculation adds those bytes before it computes percentages. Averaging per-repository percentages would give a small utility as much influence as a much larger application.
+
+![Language shares by bytes from the live profile](https://raw.githubusercontent.com/osirisnasbre/osirisnasbre/main/assets/profile-languages-contiguous.svg)
 
 Consider an illustrative pair of projects. One contains nine thousand bytes of Python. Another contains one thousand bytes of JavaScript. Each repository consists entirely of one language. Combining the byte counts gives Python ninety percent of the total. Averaging the two percentages would give each language half the chart.
 
@@ -137,11 +145,6 @@ The generator updates marked sections inside the README. Adjacent sections, incl
 ## Turning a track into a cassette
 
 The music service maintains a playback snapshot containing the current track, its destination, the most recent activity and the rendered cassette. A visitor requesting the image receives a prepared result. A background refresh handles communication with Spotify and prepares the next version.
-
-<p align="center">
-  <img src="assets/cassette.jpg" width="498" alt="Silver cassette with two reels, a blank square for artwork and four ruled lines for the track details">
-  <br><em>The cassette before the service adds the cover, title, artist and album.</em>
-</p>
 
 The label has a fixed area for the cover and a ruled area for handwriting. Pillow fits the cover into a square and measures the title using the selected typeface. The title occupies more vertical space than the artist and album. Unusually long text is shortened to fit the available width. A title with many wide letters can reach that limit sooner than a longer title made of narrow characters.
 
