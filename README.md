@@ -16,7 +16,7 @@ At **00:00, 06:00, 12:00 and 18:00** in São Paulo, a systemd timer starts the P
 2. The generator renders SVG charts for languages, commit patterns and streaks. It ranks projects by stars, recent activity and source size.
 3. Public projects supply the directory categories. Repositories without a category appear under **Other**. The job publishes changes only when the generated files differ.
 
-A public showcase can link to a project whose source is private. The ranking cards identify which repository supplied the numbers. Each showcase description is still written by hand.
+Cards can display statistics from private repositories while linking only to public showcases. Each card identifies whether the source repository is public or private. Each showcase description is still written by hand.
 
 ## Three ways to read the same portfolio
 
