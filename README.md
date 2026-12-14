@@ -138,6 +138,11 @@ The generator updates marked sections inside the README. Adjacent sections, incl
 
 The music service maintains a playback snapshot containing the current track, its destination, the most recent activity and the rendered cassette. A visitor requesting the image receives a prepared result. A background refresh handles communication with Spotify and prepares the next version.
 
+<p align="center">
+  <img src="assets/cassette.jpg" width="498" alt="Silver cassette with two reels, a blank square for artwork and four ruled lines for the track details">
+  <br><em>The cassette before the service adds the cover, title, artist and album.</em>
+</p>
+
 The label has a fixed area for the cover and a ruled area for handwriting. Pillow fits the cover into a square and measures the title using the selected typeface. The title occupies more vertical space than the artist and album. Unusually long text is shortened to fit the available width. A title with many wide letters can reach that limit sooner than a longer title made of narrow characters.
 
 ### Keeping the artwork still while the reels move
